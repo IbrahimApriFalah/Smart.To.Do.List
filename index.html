@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Smart To-Do List</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Smart To-Do List</h1>
+    </header>
+
+    <!-- INPUT -->
+    <section class="input-section">
+        <input type="text" id="taskInput" placeholder="Enter your task..." />
+        <input type="date" id="deadlineInput" />
+
+        <select id="priorityInput">
+            <option value="" disabled hidden selected>Select Priority</option>
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+        </select>
+
+        <!-- FIXED BUTTON (+) -->
+        <button id="addTaskBtn" class="add-btn">
+            <span class="material-symbols-outlined">add</span>
+        </button>
+    </section>
+
+    <!-- FILTER -->
+    <section class="filter-section">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <input type="text" id="searchTask" placeholder="Search task..." />
+    </section>
+
+    <!-- TASK -->
+    <section class="task-section">
+        <ul id="taskList"></ul>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+        <div class="stat-box">
+            <h3>Total</h3>
+            <p id="totalTasks">0</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Done</h3>
+            <p id="completedTasks">0</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Pending</h3>
+            <p id="pendingTasks">0</p>
+        </div>
+    </section>
+
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+
+        <h2>Edit Task</h2>
+
+        <input type="text" id="editTaskText" />
+        <input type="date" id="editTaskDeadline" />
+
+        <select id="editTaskPriority">
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+        </select>
+
+        <div class="modal-actions">
+            <button id="saveEditBtn">Save</button>
+            <button id="cancelEditBtn">Cancel</button>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
